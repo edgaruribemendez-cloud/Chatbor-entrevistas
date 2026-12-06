@@ -23,6 +23,15 @@ st.set_page_config(page_title="Chatbot de entrevistas", page_icon="💬")
 rutaBase = pathlib.Path(__file__).resolve()
 lemmatizer = WordNetLemmatizer()
 
+def asegurar_recurso_nltk(recurso, ruta):
+    try:
+        nltk.data.find(ruta)
+    except LookupError:
+        if not nltk.download(recurso, quiet=True):
+            raise RuntimeError(
+                f"No se pudo descargar el recurso de NLTK '{recurso}'."
+            )
+
 
 def limpiar_y_procesar(texto):
     # Tokenización(dividir en palabras) y pasar a minúsculas
@@ -34,9 +43,10 @@ def limpiar_y_procesar(texto):
 
 @st.cache_resource
 def cargar_modelos():
-    nltk.download('punkt')
-    nltk.download('wordnet')
-    nltk.download('omw-1.4')
+    asegurar_recurso_nltk("punkt", "tokenizers/punkt")
+    asegurar_recurso_nltk("punkt_tab", "tokenizers/punkt_tab")
+    asegurar_recurso_nltk("wordnet", "corpora/wordnet")
+    asegurar_recurso_nltk("omw-1.4", "corpora/omw-1.4")
     with open(rutaBase.parent / "intents.json", "r", encoding="utf-8") as f:
         data = json.load(f)
 
