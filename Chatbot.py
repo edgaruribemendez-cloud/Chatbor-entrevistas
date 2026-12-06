@@ -18,9 +18,9 @@ from torchvision import datasets
 
 st.set_page_config(page_title="Chatbot de entrevistas", page_icon="💬")
 
-#nltk.download('punkt')
-#nltk.download('wordnet')
-#nltk.download('omw-1.4')
+nltk.download('punkt')
+nltk.download('wordnet')
+nltk.download('omw-1.4')
 
 rutaBase = pathlib.Path(__file__).resolve()
 lemmatizer = WordNetLemmatizer()
