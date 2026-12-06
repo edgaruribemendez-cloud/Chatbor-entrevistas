@@ -235,11 +235,12 @@ def procesar_entrada(user_input, archivo_imagen=None, etiqueta_imagen=None):
 
 def procesar_mensaje_chat(user_input):
     st.session_state.salidas_chat = []
-    registrar_salida(
-        "texto",
-        "Bot: ¡Hola! Bienvenido al simulador de entrevistas. "
-        "¿Cómo te llamas y qué puesto buscas?",
-    )
+    
+    #registrar_salida(
+       # "texto",
+      #  "Bot: ¡Hola! Bienvenido al simulador de entrevistas. "
+     #   "¿Cómo te llamas y qué puesto buscas?",
+    #)
     input_procesado = limpiar_y_procesar(user_input)
     X_test = vectorizador.transform([input_procesado])
     prediccion = model.predict(X_test)[0]
