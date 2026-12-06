@@ -248,7 +248,7 @@ def procesar_mensaje_chat(user_input):
 
 
 def iniciar_chat():
-    st.title("Asistente")
+    st.title("Asistente para entrevistas de trabajo")
     st.caption(str(rutaBase.parent))
 
     if "evaluacion" not in st.session_state:
