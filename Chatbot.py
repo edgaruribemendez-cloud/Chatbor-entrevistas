@@ -1,5 +1,6 @@
 import json
 import random
+import nltk
 import pathlib
 import pandas as pd
 import streamlit as st
